@@ -25,7 +25,7 @@ Statt 24 einzelne Taster-Entitäten verwalten zu müssen, bündelt diese Integra
 ### Option 1: Über HACS (Empfohlen)
 1. Öffne **HACS** in Home Assistant.
 2. Klicke oben rechts auf das Drei-Punkte-Menü (`⋮`) → **Benutzerdefinierte Repositories**.
-3. Füge die URL dieses GitHub-Repositories hinzu (`https://github.com`) und wähle als Kategorie **Integration**.
+3. Füge die URL dieses GitHub-Repositories hinzu (`https://github.com/genesisonedotthree/ev1527_lamp`) und wähle als Kategorie **Integration**.
 4. Suche in HACS nach **EV1527 24-Key RGB+CCT Lamp** und klicke auf **Herunterladen**.
 5. Starte Home Assistant neu.
 
