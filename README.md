@@ -1,7 +1,8 @@
 # <img src="custom_components/brand/logo@2x.png" width="300">
 # EV1527 24-Key RGB+CCT Lamp for Home Assistant
 
-[![hacs_badge](https://shields.io)](https://github.com)
+[![Öffne EV1527 24-Key RGB+CCT Lamp im Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=genesisonedotthree&repository=ev1527_lamp&category=integration)
+
 
 Eine Home Assistant Custom Integration für 433-MHz-Akkulampen und LED-Controller, die mit der weit verbreiteten **24-Tasten EV1527 RGB+CCT Funkfernbedienung** gesteuert werden.
 
