@@ -6,14 +6,14 @@
 
 Eine Home Assistant Custom Integration für 433-MHz-Akkulampen und LED-Controller, die mit der weit verbreiteten **24-Tasten EV1527 RGB+CCT Funkfernbedienung** gesteuert werden.
 
-Statt 24 einzelne Taster-Entitäten verwalten zu müssen, bündelt diese Integration alle Befehle in einer einzigen, vollwertigen **Light-Entität** inklusive Zustandsspeicherung, 6-Stufen-Dimmer, 15 Farben, 3 Weißtönen und Akku-Kalibrierung.
+Statt 24 einzelne Taster-Entitäten verwalten zu müssen, bündelt diese Integration alle Befehle in einer einzigen, vollwertigen **Light-Entität** inklusive Zustandsspeicherung, 6-Stufen-Dimmer, 15 Farben, 3 Weißtönen und Kalibrierung nach manuellem Wiedereinschalten.
 
 ## ✨ Funktionen
 
 * **Einheitliche Licht-Entität:** Ein/Aus, Farbauswahl (15 Farben der Fernbedienung), 3 Weißtöne (2700 K Warmweiß, 4000 K Tagweiß/M, 6500 K Kaltweiß) und „Auto Loop“-Effekt.
 * **Intelligenter 6-Stufen-Dimmer:** Berechnet die Differenz zwischen aktueller und gewünschter Helligkeitsstufe (1–6) und sendet automatisch die exakt benötigte Anzahl an `Heller`- oder `Dunkler`-Impulsen.
 * **Zustandsspeicherung (`RestoreEntity`):** Merkt sich Ein/Aus-Zustand, Helligkeit, Farbe und Farbtemperatur dauerhaft über Home-Assistant-Neustarts hinweg und verhindert versehentliches Toggeln beim doppelten Ein- oder Ausschalten.
-* **Akku-Kalibrierungs-Button:** Jedes Gerät bringt einen Button *„Kalibrieren (Startzustand)“* mit, der die internen Werte ohne Funksignal auf **An, Warmweiß, Stufe 3** zurücksetzt (praktisch nach leerem Akku und manuellem Wiedereinschalten).
+* **Kalibrierungs-Button:** Jedes Gerät bringt einen Button *„Kalibrieren (Startzustand)“* mit, der die internen Werte ohne Funksignal auf **An, Warmweiß, Stufe 3** zurücksetzt (praktisch nach leerem Akku und manuellem Wiedereinschalten).
 * **Multi-Sender-Unterstützung:** Funktioniert out-of-the-box ohne Anlernen einer Fernbedienung mit:
  * **Broadlink RM4 Pro** (generiert automatisch die passenden 433-MHz-Base64-Pakete)
  * **RFLink UI (HACS)** (`rflink_ui.send_command`)
