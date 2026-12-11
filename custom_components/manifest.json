@@ -1,7 +1,7 @@
 {
   "domain": "ev1527_lamp",
   "name": "EV1527 24-Key RGB+CCT Lamp",
-  "codeowners": ["@Smaug-Beutelsend"],
+  "codeowners": ["@genesisonedotthree"],
   "config_flow": true,
   "documentation": "https://github.com",
   "iot_class": "assumed_state",
