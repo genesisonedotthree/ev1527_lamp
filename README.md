@@ -1,3 +1,4 @@
+# <img src="custom_components/brand/logo@2x.png" width="300">
 # EV1527 24-Key RGB+CCT Lamp for Home Assistant
 
 [![hacs_badge](https://shields.io)](https://github.com)
