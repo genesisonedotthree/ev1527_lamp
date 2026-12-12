@@ -1,4 +1,8 @@
-# <img src="custom_components/brand/logo@2x.png" width="300">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="custom_components/brand/dark_logo@2x.png" width="300">
+  <img alt="Beschreibung" src="custom_components/brand/logo@2x.png" width="300">
+</picture>
+
 # EV1527 24-Key RGB+CCT Lamp for Home Assistant
 
 [![Öffne EV1527 24-Key RGB+CCT Lamp im Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=genesisonedotthree&repository=ev1527_lamp&category=integration)
