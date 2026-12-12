@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="custom_components/brand/dark_logo@2x.png" width="300">
-  <img alt="Beschreibung" src="custom_components/brand/logo@2x.png" width="300">
+  <source media="(prefers-color-scheme: dark)" srcset="custom_components/ev1527_lamp/brand/dark_logo@2x.png" width="300">
+  <img alt="Beschreibung" src="custom_components/ev1527_lamp/brand/logo@2x.png" width="300">
 </picture>
 
 # EV1527 24-Key RGB+CCT Lamp for Home Assistant
