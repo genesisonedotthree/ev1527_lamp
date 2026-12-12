@@ -2,21 +2,28 @@
   "config": {
     "step": {
       "user": {
-        "title": "EV1527 24-Tasten Lampe einrichten",
-        "description": "Lege eine neue Akku-Lampe an und wähle deinen 433-MHz-Sender.",
+        "title": "Set up EV1527 24-Key Lamp",
+        "description": "Add a new rechargeable lamp and select your 433 MHz transmitter.",
         "data": {
-          "name": "Name der Lampe",
-          "sender_type": "433-MHz-Sender / Integration",
-          "base_address": "Basis-Adresse (Hex, Standard 015130 funktioniert universell)"
+          "name": "Lamp name",
+          "sender_type": "433 MHz transmitter / integration",
+          "base_address": "Base address (Hex, default 015130 works universally)"
         }
       },
       "sender_details": {
-        "title": "Sender konfigurieren",
-        "description": "Wähle die Entität oder Aktion deines RF-Blasters aus.",
+        "title": "Configure transmitter",
+        "description": "Select the entity or action of your RF blaster.",
         "data": {
-          "entity_id": "Broadlink Remote-Entität",
-          "esphome_service": "ESPHome Aktion (erwartet Parameter 'code')"
+          "entity_id": "Transmitter / Remote entity",
+          "esphome_service": "ESPHome action (expects parameter 'code')"
         }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "calibrate": {
+        "name": "Calibrate (Default state)"
       }
     }
   }
