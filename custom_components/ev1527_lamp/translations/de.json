@@ -19,5 +19,12 @@
         }
       }
     }
+  },
+   "entity": {
+    "button": {
+      "calibrate": {
+        "name": "Kalibrieren (Einschaltzustand)"
+      }
+    }
   }
 }
