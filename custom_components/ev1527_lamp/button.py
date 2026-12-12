@@ -22,6 +22,7 @@ async def async_setup_entry(
 class EV1527CalibrateButton(ButtonEntity):
     _attr_has_entity_name = True
     _attr_name = "Kalibrieren (Startzustand)"
+    _attr_translation_key = "calibrate"
     _attr_icon = "mdi:sync"
 
     def __init__(self, controller: EV1527LampController, entry: ConfigEntry) -> None:
