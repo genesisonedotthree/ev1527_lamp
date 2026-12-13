@@ -114,4 +114,4 @@ class EV1527LampConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 )
             }
         )
-        return self.async_show_form(step_id="broadlink_details", data_schema=schema)etails", data_schema=schema)
+        return self.async_show_form(step_id="broadlink_details", data_schema=schema)
