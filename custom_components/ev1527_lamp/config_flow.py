@@ -1,4 +1,4 @@
-from __future__ import annotations
+rom __future__ import annotations
 
 from typing import Any
 import voluptuous as vol
@@ -10,7 +10,6 @@ from homeassistant.helpers import selector
 from .const import (
     CONF_BASE_ADDRESS,
     CONF_ENTITY_ID,
-    CONF_ESPHOME_SERVICE,
     CONF_SENDER_TYPE,
     DOMAIN,
     SENDER_BROADLINK,
@@ -28,25 +27,31 @@ class EV1527LampConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_user(self, user_input: dict[str, Any] | None = None):
         if user_input is not None:
             self._user_input.update(user_input)
-            if user_input[CONF_SENDER_TYPE] == SENDER_RFLINK:
+            sender = user_input[CONF_SENDER_TYPE]
+            if sender == SENDER_RFLINK:
                 return self.async_create_entry(
                     title=self._user_input[CONF_NAME],
                     data=self._user_input,
                 )
-            return await self.async_step_sender_details()
+            if sender == SENDER_RFLINK_UI:
+                return await self.async_step_rflink_ui_details()
+            if sender == SENDER_BROADLINK:
+                return await self.async_step_broadlink_details()
+            return await self.async_step_native_rf_details()
 
         schema = vol.Schema(
             {
-                vol.Required(CONF_NAME, default="Akku-Lampe"): str,
-                vol.Required(CONF_SENDER_TYPE, default=SENDER_RFLINK_UI): selector.SelectSelector(
+                vol.Required(CONF_NAME, default="Akku-StehLampe"): str,
+                vol.Required(CONF_SENDER_TYPE, default=SENDER_ESPHOME): selector.SelectSelector(
                     selector.SelectSelectorConfig(
                         options=[
-                            {"value": SENDER_RFLINK_UI, "label": "RFLink UI (HACS)"},
-                            {"value": SENDER_RFLINK, "label": "RFLink (Legacy YAML)"},
-                            {"value": SENDER_BROADLINK, "label": "Broadlink RM4 Pro (remote.*)"},
-                            {"value": SENDER_ESPHOME, "label": "ESPHome RF-Blaster (esphome.* Aktion)"},
+                            SENDER_ESPHOME,
+                            SENDER_RFLINK_UI,
+                            SENDER_BROADLINK,
+                            SENDER_RFLINK,
                         ],
                         mode=selector.SelectSelectorMode.DROPDOWN,
+                        translation_key="sender_type",
                     )
                 ),
                 vol.Optional(CONF_BASE_ADDRESS, default="015130"): str,
@@ -54,7 +59,7 @@ class EV1527LampConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         )
         return self.async_show_form(step_id="user", data_schema=schema)
 
-    async def async_step_sender_details(self, user_input: dict[str, Any] | None = None):
+    async def async_step_native_rf_details(self, user_input: dict[str, Any] | None = None):
         if user_input is not None:
             self._user_input.update(user_input)
             return self.async_create_entry(
@@ -62,34 +67,51 @@ class EV1527LampConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 data=self._user_input,
             )
 
-        sender = self._user_input[CONF_SENDER_TYPE]
-        if sender == SENDER_RFLINK_UI:
-            schema = vol.Schema(
-                {
-                    vol.Required(CONF_ENTITY_ID): selector.EntitySelector(
-                        selector.EntitySelectorConfig(
-                            integration="rflink_ui",
-                            domain="radio_frequency",
-                            )
-                    )
-                }
-            )
-        elif sender == SENDER_BROADLINK:
-            schema = vol.Schema(
-                {
-                    vol.Required(CONF_ENTITY_ID): selector.EntitySelector(
-                        selector.EntitySelectorConfig(
-                            integration="broadlink",
-                            domain="remote",
-                            )
-                    )
-                }
-            )
-        else:
-            schema = vol.Schema(
-                {
-                    vol.Required(CONF_ESPHOME_SERVICE, default="esphome.rf_bridge_send_raw"): str
-                }
+        schema = vol.Schema(
+            {
+                vol.Required(CONF_ENTITY_ID): selector.EntitySelector(
+                    selector.EntitySelectorConfig(domain="radio_frequency")
+                )
+            }
+        )
+        return self.async_show_form(step_id="native_rf_details", data_schema=schema)
+
+    async def async_step_rflink_ui_details(self, user_input: dict[str, Any] | None = None):
+        if user_input is not None:
+            self._user_input.update(user_input)
+            return self.async_create_entry(
+                title=self._user_input[CONF_NAME],
+                data=self._user_input,
             )
 
-        return self.async_show_form(step_id="sender_details", data_schema=schema)
+        schema = vol.Schema(
+            {
+                vol.Required(CONF_ENTITY_ID): selector.EntitySelector(
+                    selector.EntitySelectorConfig(
+                        domain="radio_frequency",
+                        integration="rflink_ui",
+                    )
+                )
+            }
+        )
+        return self.async_show_form(step_id="rflink_ui_details", data_schema=schema)
+
+    async def async_step_broadlink_details(self, user_input: dict[str, Any] | None = None):
+        if user_input is not None:
+            self._user_input.update(user_input)
+            return self.async_create_entry(
+                title=self._user_input[CONF_NAME],
+                data=self._user_input,
+            )
+
+        schema = vol.Schema(
+            {
+                vol.Required(CONF_ENTITY_ID): selector.EntitySelector(
+                    selector.EntitySelectorConfig(
+                        integration="broadlink",
+                        domain="remote",
+                    )
+                )
+            }
+        )
+        return self.async_show_form(step_id="broadlink_details", data_schema=schema)etails", data_schema=schema)
