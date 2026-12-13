@@ -17,6 +17,7 @@ from .const import (
     SENDER_ESPHOME,
     SENDER_RFLINK,
     SENDER_RFLINK_UI,
+    encode_ev1527_rf_protocol,
     get_24bit_code,
     get_broadlink_b64,
     get_rflink_id,
@@ -89,17 +90,25 @@ class EV1527LampController:
                     blocking=True,
                 )
 
-            elif self.sender_type == SENDER_ESPHOME and self.esphome_service:
-                code_24bit = get_24bit_code(key_name, self.base_address)
-                domain, service = self.esphome_service.split(".", 1)
-                await self.hass.services.async_call(
-                    domain,
-                    service,
-                    {"code": code_24bit},
-                    blocking=True,
-                )
+            elif self.sender_type == SENDER_ESPHOME and self.target_entity:
+                from homeassistant.components import radio_frequency
 
-            await asyncio.sleep(0.18)
+                rf_command = encode_ev1527_rf_protocol(key_name, self.base_address)
+                if hasattr(radio_frequency, "async_send_command"):
+                    await radio_frequency.async_send_command(
+                        self.hass, self.target_entity, rf_command
+                    )
+                else:
+                    await self.hass.services.async_call(
+                        "radio_frequency",
+                        "send_command",
+                        {"command": rf_command},
+                        target={"entity_id": self.target_entity},
+                        blocking=True,
+                    )
+
+
+            await asyncio.sleep(0.32)
 
     
     def calibrate_to_default(self) -> None:
@@ -119,6 +128,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     return True
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    if unload_ok := await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
+        hass.data[DOMAIN].pop(entry.entry_id)
+    return unload_ok
+
     if unload_ok := await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
         hass.data[DOMAIN].pop(entry.entry_id)
     return unload_ok

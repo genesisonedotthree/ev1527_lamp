@@ -150,3 +150,4 @@ class EV1527LampLight(LightEntity, RestoreEntity):
             self._ctrl.is_on = False
             self.async_write_ha_state()
 
+

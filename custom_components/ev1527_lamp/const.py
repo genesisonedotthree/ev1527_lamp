@@ -103,4 +103,22 @@ def get_broadlink_b64(key_name: str, base_address: int = DEFAULT_BASE_ADDRESS, r
 
     return base64.b64encode(packet).decode("ascii")
 
+def encode_ev1527_rf_protocol(key_name: str, base_address: int = DEFAULT_BASE_ADDRESS):
+    """Erzeugt ein natives EV1527Command (kompensiert das interne LSB-Reversing)."""
+    from rf_protocols.commands.ev1527 import EV1527Command
 
+    code = get_24bit_code(key_name, base_address)
+    raw_device_id = (code >> 4) & 0xFFFFF  # 20-Bit Adresse (MSB)
+    raw_data = code & 0x0F                 # 4-Bit Tastencode (MSB)
+
+    # EV1527Command kehrt device_id (20 Bit) und data (4 Bit) intern um ([::-1]).
+    # Deshalb spiegeln wir beide Werte vorher, damit MSB-first gesendet wird:
+    device_id_lsb = int(f"{raw_device_id:020b}"[::-1], 2)
+    data_lsb = int(f"{raw_data:04b}"[::-1], 2)
+
+    return EV1527Command(
+        device_id=device_id_lsb,
+        data=data_lsb,
+        timebase_us=450,
+        frame_repeats=6,
+    )
