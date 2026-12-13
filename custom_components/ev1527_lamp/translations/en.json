@@ -3,20 +3,43 @@
     "step": {
       "user": {
         "title": "Set up EV1527 24-Key Lamp",
-        "description": "Add a new rechargeable lamp and select your 433 MHz transmitter.",
+        "description": "Add a new device and select your 433 MHz transmitter.",
         "data": {
-          "name": "Lamp name",
+          "name": "Device name",
           "sender_type": "433 MHz transmitter / integration",
           "base_address": "Base address (Hex, default 015130 works universally)"
         }
       },
-      "sender_details": {
+      "native_rf_details": {
         "title": "Configure transmitter",
-        "description": "Select the entity or action of your RF blaster.",
+        "description": "Select a transmitter entity (ESPHome, Broadlink, etc.).",
         "data": {
-          "entity_id": "Transmitter / Remote entity",
-          "esphome_service": "ESPHome action (expects parameter 'code')"
+          "entity_id": "Transmitter entity"
         }
+      },
+      "rflink_ui_details": {
+        "title": "Select RFLink UI Transmitter",
+        "description": "Select your RFLink UI transmitter entity.",
+        "data": {
+          "entity_id": "RFLink UI Transmitter entity"
+        }
+      },
+      "broadlink_details": {
+        "title": "Select Broadlink Remote",
+        "description": "Select your legacy Broadlink remote entity (e.g. RM4 Pro).",
+        "data": {
+          "entity_id": "Broadlink Remote entity"
+        }
+      }
+    }
+  },
+  "selector": {
+    "sender_type": {
+      "options": {
+        "esphome": "Radio Frequency Integration (Home Assistant 2026.5+)",
+        "rflink_ui": "RFLink UI (HACS)",
+        "broadlink": "Broadlink RM4 Pro (via Remote entity)",
+        "rflink": "RFLink (Legacy YAML)"
       }
     }
   },
