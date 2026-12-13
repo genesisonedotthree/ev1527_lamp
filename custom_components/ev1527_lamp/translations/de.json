@@ -3,27 +3,50 @@
     "step": {
       "user": {
         "title": "EV1527 24-Tasten Lampe einrichten",
-        "description": "Lege eine neue Akku-Lampe an und wähle deinen 433-MHz-Sender.",
+        "description": "Lege ein neues Gerät an und wähle deinen 433-MHz-Sender.",
         "data": {
           "name": "Name der Lampe",
           "sender_type": "433-MHz-Sender / Integration",
           "base_address": "Basis-Adresse (Hex, Standard 015130 funktioniert universell)"
         }
       },
-      "sender_details": {
+      "native_rf_details": {
         "title": "Sender konfigurieren",
-        "description": "Wähle die Entität oder Aktion deines RF-Blasters aus.",
+        "description": "Wähle eine Transmitter-Entität aus (ESPHome, Broadlink etc.).",
         "data": {
-          "entity_id": "Broadlink Remote-Entität",
-          "esphome_service": "ESPHome Aktion (erwartet Parameter 'code')"
+          "entity_id": "Transmitter-Entität"
+        }
+      },
+      "rflink_ui_details": {
+        "title": "RFLink UI Transmitter auswählen",
+        "description": "Wähle deinen RFLink UI Transmitter aus.",
+        "data": {
+          "entity_id": "RFLink UI Transmitter-Entität"
+        }
+      },
+      "broadlink_details": {
+        "title": "Broadlink Remote auswählen",
+        "description": "Wähle deine klassische Broadlink Remote-Entität (z. B. RM4 Pro) aus.",
+        "data": {
+          "entity_id": "Broadlink Remote-Entität"
         }
       }
     }
   },
-   "entity": {
+  "selector": {
+    "sender_type": {
+      "options": {
+        "esphome": "Radio Frequency Integration (ab Home Assistant 2026.5)",
+        "rflink_ui": "RFLink UI (HACS)",
+        "broadlink": "Broadlink RM4 Pro (über Remote-Entität)",
+        "rflink": "RFLink (Legacy YAML)"
+      }
+    }
+  },
+  "entity": {
     "button": {
       "calibrate": {
-        "name": "Kalibrieren (Einschaltzustand)"
+        "name": "Kalibrieren (Startzustand)"
       }
     }
   }
