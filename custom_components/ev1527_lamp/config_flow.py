@@ -41,7 +41,7 @@ class EV1527LampConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         schema = vol.Schema(
             {
-                vol.Required(CONF_NAME, default="Akku-StehLampe"): str,
+                vol.Required(CONF_NAME, default="Akkustehlampe"): str,
                 vol.Required(CONF_SENDER_TYPE, default=SENDER_ESPHOME): selector.SelectSelector(
                     selector.SelectSelectorConfig(
                         options=[
