@@ -5,7 +5,7 @@
 
 # EV1527 24-Key RGB+CCT Lamp for Home Assistant
 
-[![Open EV1527 24-Key RGB+CCT Lamp in the Home Assistant Marketplace](https://home-assistant.io)](https://home-assistant.io)
+[![Open EV1527 24-Key RGB+CCT Lamp in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=genesisonedotthree&repository=ev1527_lamp&category=integration)
 
 A Home Assistant custom integration for 433 MHz rechargeable lamps and LED controllers operated with the common **24-key EV1527 RGB+CCT RF remote control**.
 
@@ -29,7 +29,9 @@ Instead of managing 24 separate button entities, this integration bundles all co
 
 ### Option 1: One-Click Installation via Home Assistant Marketplace / HACS (Recommended)
 1. Click the badge below:
-   [![Open EV1527 24-Key RGB+CCT Lamp in the Home Assistant Marketplace](https://home-assistant.io)](https://home-assistant.io)
+
+[![Open EV1527 24-Key RGB+CCT Lamp in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=genesisonedotthree&repository=ev1527_lamp&category=integration)
+   
 2. Confirm adding the repository in your Home Assistant instance and click **Download**.
 3. Restart Home Assistant.
 
