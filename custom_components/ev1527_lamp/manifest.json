@@ -1,6 +1,10 @@
 {
   "domain": "ev1527_lamp",
   "name": "EV1527 24-Key RGB+CCT Lamp",
+  "categories": [
+    "lighting.bulbs_lamps",
+    "lighting.led_strips_controllers"
+  ],
   "codeowners": ["@genesisonedotthree"],
   "config_flow": true,
   "documentation": "https://github.com/genesisonedotthree/ev1527_lamp/README.md",
