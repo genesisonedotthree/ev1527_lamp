@@ -7,7 +7,7 @@
   ],
   "codeowners": ["@genesisonedotthree"],
   "config_flow": true,
-  "documentation": "https://github.com/genesisonedotthree/ev1527_lamp/README.md",
+  "documentation": "https://github.com/genesisonedotthree/ev1527_lamp/blob/main/README.md",
   "iot_class": "assumed_state",
   "issue_tracker": "https://github.com",
   "version": "0.1.2-beta"
